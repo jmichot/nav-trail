@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trail Nav</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="map"></div>
+
+<header id="topbar">
+  <label class="btn primary" for="gpxFile">📂 Importer GPX</label>
+  <input id="gpxFile" type="file" accept=".gpx,application/gpx+xml,text/xml" hidden>
+  <button id="btnLocate" class="btn" title="Ma position">📍</button>
+  <button id="btnVoice" class="btn" title="Guidage vocal">🔊</button>
+</header>
+
+<div id="empty">
+  <h1>🏔️ Trail Nav</h1>
+  <p>Importe une trace GPX pour démarrer la navigation guidée.</p>
+</div>
+
+<section id="panel" hidden>
+  <div id="instruction">
+    <div id="instrIcon">⬆️</div>
+    <div>
+      <div id="instrDist">—</div>
+      <div id="instrText">—</div>
+    </div>
+  </div>
+  <div id="offroute" hidden>⚠️ Hors itinéraire — <span id="offDist"></span> m</div>
+  <div id="stats">
+    <div><b id="stDone">0</b><small>km faits</small></div>
+    <div><b id="stLeft">0</b><small>km restants</small></div>
+    <div><b id="stDplus">0</b><small>D+ restant (m)</small></div>
+    <div><b id="stAlt">—</b><small>alt. (m)</small></div>
+  </div>
+  <canvas id="profile" height="90"></canvas>
+  <div id="controls">
+    <button id="btnStart" class="btn primary">▶ Démarrer</button>
+    <button id="btnSim" class="btn">🧪 Simuler</button>
+    <select id="simSpeed" title="Vitesse simulation">
+      <option value="3">×1</option>
+      <option value="15" selected>×5</option>
+      <option value="60">×20</option>
+    </select>
+    <button id="btnFollow" class="btn" title="Centrer sur moi">🎯</button>
+  </div>
+  <div id="trackInfo"></div>
+</section>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
